@@ -31,7 +31,7 @@ function showAdminDashboard() {
 
   document.getElementById('dash-avatar').textContent = 'AD';
   document.getElementById('dash-name').textContent   = 'Admin';
-  document.getElementById('dash-email').textContent  = 'admin@clinova.org';
+  document.getElementById('dash-email').textContent  = 'admin@clinova.org.in';
   document.getElementById('dash-welcome-name').textContent = 'Admin';
 
   // ── ADD THIS — hide user-only buttons in overview ──
@@ -340,13 +340,13 @@ async function handleLogin(e) {
   const btn      = document.getElementById('login-btn');
 
   // ── Admin ──
-  if (email === 'admin@clinova.org' && password === 'admin@1234') {
+  if (email === 'admin@clinova.org.in' && password === 'admin@1234') {
     localStorage.setItem('clinova_admin', 'true');
     // Fetch real backend token in background so API calls can include auth
     fetch(`${API}/auth/login/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: 'admin@clinova.org.in', password }),
     }).then(r => r.json()).then(json => {
       if (json.success && json.data?.token) localStorage.setItem('clinova_admin_token', json.data.token);
     }).catch(() => {});
