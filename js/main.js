@@ -242,24 +242,118 @@ function populateArticleDetail(a) {
     fileUrl = manuscript?.file_url || manuscript?.url || null;
   }
 
-  const pdfFrame = document.getElementById('det-pdf-frame');
-  const pdfMsg   = document.getElementById('det-pdf-msg');
-  const dlBtn    = document.getElementById('det-download-btn');
-  const pdfBtn   = document.getElementById('det-pdf-btn');
-
-  // Only link to doi.org for real DOIs (not placeholder 10.xxxx/… values)
+  const pdfFrame  = document.getElementById('det-pdf-frame');
+  const pdfBtn    = document.getElementById('det-pdf-btn');
   const doiIsReal = a.doi && !a.doi.startsWith('10.xxxx');
 
-  if (fileUrl) {
-    if (pdfFrame) pdfFrame.innerHTML = `<iframe src="${fileUrl}" title="Article PDF"></iframe>`;
-    if (dlBtn) { dlBtn.href = fileUrl; dlBtn.style.display = 'inline-flex'; }
-    if (pdfBtn) { pdfBtn.href = fileUrl; pdfBtn.removeAttribute('target'); }
-  } else {
-    if (pdfMsg) pdfMsg.textContent = doiIsReal
-      ? 'Full text available via DOI. Contact editorial office for access.'
-      : 'Document will appear here once uploaded by the author.';
-    if (pdfBtn && doiIsReal) { pdfBtn.href = `https://doi.org/${a.doi}`; pdfBtn.setAttribute('target', '_blank'); }
+  // Collect every uploaded file — direct field first, then files array
+  const allFiles = [];
+  const directUrl = a.pdf_file || a.file_url || a.manuscript_url || a.fileUrl || null;
+  if (directUrl) allFiles.push({ file_url: directUrl, original_name: 'Document', file_category: 'manuscript' });
+  if (Array.isArray(a.files) && a.files.length) {
+    a.files.forEach(f => { if (f.file_url || f.url) allFiles.push(f); });
   }
+
+  if (pdfFrame) {
+    if (allFiles.length) {
+      pdfFrame.innerHTML = buildFileViewerHTML(allFiles);
+      const firstUrl = allFiles[0].file_url || allFiles[0].url;
+      if (pdfBtn) { pdfBtn.href = firstUrl; pdfBtn.removeAttribute('target'); }
+    } else {
+      const msg = doiIsReal
+        ? 'Full text available via DOI. Contact editorial office for access.'
+        : 'Document will appear here once uploaded by the author.';
+      pdfFrame.innerHTML = `
+        <div class="pdf-fallback">
+          <div style="color:var(--text-muted);margin-bottom:16px;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3 style="color:var(--text-secondary);">Document Preview</h3>
+          <p style="color:var(--text-muted);margin-bottom:18px;">${msg}</p>
+          ${doiIsReal ? `<a href="https://doi.org/${a.doi}" target="_blank" class="btn btn-primary">View via DOI</a>` : ''}
+        </div>`;
+      if (pdfBtn && doiIsReal) { pdfBtn.href = `https://doi.org/${a.doi}`; pdfBtn.setAttribute('target', '_blank'); }
+    }
+  }
+}
+
+/* ---- Multi-file viewer: PDF, DOCX, images, other ---- */
+function buildFileViewerHTML(files) {
+  const IMG_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
+  const DOC_EXTS = ['pdf', 'doc', 'docx'];
+
+  function ext(f) { return (f.original_name || f.name || '').split('.').pop().toLowerCase(); }
+
+  const docs   = files.filter(f => DOC_EXTS.includes(ext(f)));
+  const images = files.filter(f => IMG_EXTS.includes(ext(f)));
+  const others = files.filter(f => !DOC_EXTS.includes(ext(f)) && !IMG_EXTS.includes(ext(f)));
+
+  const fileIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+  const dlIcon   = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+  let html = '';
+
+  docs.forEach(f => {
+    const url  = f.file_url || f.url;
+    const name = f.original_name || f.name || 'Document';
+    const e    = ext(f);
+    const viewerSrc = e === 'pdf'
+      ? url
+      : `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`;
+
+    html += `
+      <div style="margin-bottom:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${fileIcon}${name}</span>
+          <a href="${url}" download="${name}" target="_blank" rel="noopener"
+             style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--border-dark);border-radius:var(--radius);font-size:.78rem;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;background:var(--bg);">
+            ${dlIcon} Download
+          </a>
+        </div>
+        <iframe src="${viewerSrc}" title="${name}"
+          style="width:100%;height:640px;border:1px solid var(--border);border-radius:var(--radius);display:block;"
+          allowfullscreen loading="lazy"></iframe>
+      </div>`;
+  });
+
+  if (images.length) {
+    html += `
+      <div style="margin-bottom:24px;">
+        <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:12px;">Figures &amp; Images</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+          ${images.map(f => {
+            const url  = f.file_url || f.url;
+            const name = f.original_name || f.name || 'Image';
+            return `<div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-alt);">
+              <a href="${url}" target="_blank" rel="noopener">
+                <img src="${url}" alt="${name}" loading="lazy"
+                  style="width:100%;display:block;object-fit:contain;max-height:200px;background:#fff;"/>
+              </a>
+              <div style="padding:6px 10px;font-size:.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${name}">${name}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  if (others.length) {
+    html += `
+      <div style="margin-bottom:16px;">
+        <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:10px;">Additional Files</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${others.map(f => {
+            const url  = f.file_url || f.url;
+            const name = f.original_name || f.name || 'File';
+            return `<a href="${url}" download="${name}" target="_blank" rel="noopener"
+              style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);font-size:.86rem;color:var(--text);text-decoration:none;">
+              ${fileIcon}${name}
+            </a>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  return html || '<p style="color:var(--text-muted);padding:20px 0;text-align:center;">No viewable files attached.</p>';
 }
 
 function closeArticleDetail() {
