@@ -65,7 +65,7 @@ function showAdminDashboard() {
 
 async function loadAdminSubmissions() {
   try {
-    const adminToken = sessionStorage.getItem('clinova_admin_token');
+    const adminToken = localStorage.getItem('clinova_admin_token');
     const headers = adminToken ? { 'Authorization': `Token ${adminToken}` } : {};
     const res  = await fetch(`${API}/submissions/all/`, { headers });
     const json = await res.json();
@@ -290,7 +290,7 @@ function resubmitManuscript(subId) {
 
 async function updateSubmissionStatus(subId, status) {
   try {
-    const adminToken = sessionStorage.getItem('clinova_admin_token');
+    const adminToken = localStorage.getItem('clinova_admin_token');
     const headers = { 'Content-Type': 'application/json' };
     if (adminToken) headers['Authorization'] = `Token ${adminToken}`;
     await fetch(`${API}/submissions/${subId}/status/`, {
@@ -309,6 +309,10 @@ window.updateSubmissionStatus = updateSubmissionStatus;
 
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('clinova_admin') === 'true') {
+    showAdminDashboard();
+    return;
+  }
   const session = getSession();
   if (session) {
     currentUser = session;
@@ -337,14 +341,14 @@ async function handleLogin(e) {
 
   // ── Admin ──
   if (email === 'admin@clinova.org' && password === 'admin@1234') {
-    sessionStorage.setItem('clinova_admin', 'true');
+    localStorage.setItem('clinova_admin', 'true');
     // Fetch real backend token in background so API calls can include auth
     fetch(`${API}/auth/login/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     }).then(r => r.json()).then(json => {
-      if (json.success && json.data?.token) sessionStorage.setItem('clinova_admin_token', json.data.token);
+      if (json.success && json.data?.token) localStorage.setItem('clinova_admin_token', json.data.token);
     }).catch(() => {});
     showAdminDashboard();
     return;
@@ -452,6 +456,8 @@ async function handleLogout() {
     } catch (_) {}
   }
   localStorage.removeItem('clinova_session');
+  localStorage.removeItem('clinova_admin');
+  localStorage.removeItem('clinova_admin_token');
   currentUser = null;
   document.getElementById('auth-view').style.display      = 'flex';
   document.getElementById('dashboard-view').style.display = 'none';
@@ -486,7 +492,7 @@ function showSection(name) {
   if (btn)     btn.classList.add('active');
 
   // ── ADD THIS ──
- if (sessionStorage.getItem('clinova_admin') && name !== 'submit') {
+ if (localStorage.getItem('clinova_admin') && name !== 'submit') {
     loadAdminSubmissions();
   } else {
     if (name === 'submissions') loadSubmissions();
