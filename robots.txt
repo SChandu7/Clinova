@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /track/
+Disallow: /dashboard.html
 
 Sitemap: https://clinova.org.in/sitemap.xml

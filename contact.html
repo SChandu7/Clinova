@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact the Editorial Office | Clinova – Journal of Clinical &amp; Health Sciences</title>
+<meta name="description" content="Contact the Clinova editorial office about submissions, peer review or the journal.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.chandus7.in; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#7A1F2B">
+<link rel="canonical" href="https://clinova.org.in/contact.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clinova">
+<meta property="og:title" content="Contact | Clinova">
+<meta property="og:description" content="Contact the Clinova editorial office about submissions, peer review or the journal.">
+<meta property="og:image" content="https://clinova.org.in/assets/img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.chandus7.in" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=dev">
+<script src="/assets/js/core.js?v=dev" defer></script>
+<script src="/assets/js/pages/contact.js?v=dev" defer></script>
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap" id="hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+      <h1>Contact the Editorial Office</h1>
+      <p>Questions about submissions, peer review or the journal? We usually reply within two working days.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap layout-main">
+      <div>
+        <div class="section-head"><div><span class="eyebrow">Write to us</span><h2>Send a message</h2></div></div>
+        <form class="card" id="contact-form" novalidate>
+          <div data-form-alert hidden></div>
+          <div class="form-grid" style="margin-top:4px">
+            <div class="field"><label for="c-name">Your name <span class="req">*</span></label><input id="c-name" name="name" autocomplete="name" maxlength="200" required></div>
+            <div class="field"><label for="c-email">Email address <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="field full"><label for="c-subject">Subject <span class="req">*</span></label>
+              <select id="c-subject" name="subject" required>
+                <option value="">Choose a topic…</option>
+                <option>Manuscript submission</option><option>Status of my manuscript</option><option>Peer review / becoming a reviewer</option>
+                <option>Editorial board</option><option>Published article (correction, permissions)</option><option>Technical problem with the website</option><option>Other</option>
+              </select></div>
+            <div class="field full"><label for="c-message">Message <span class="req">*</span></label><textarea id="c-message" name="message" rows="7" minlength="10" maxlength="5000" required></textarea><span class="hint">Include your manuscript ID (for example CRJ-2026-00012) if your message is about a submission.</span></div>
+          </div>
+          <div class="row between" style="margin-top:20px">
+            <span class="small muted">We use your details only to reply to you. <a href="/page.html?slug=privacy-policy">Privacy policy</a></span>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+      <aside id="contact-side" aria-label="Contact details"></aside>
+    </div>
+  </section>
+  <section class="section-sm bg-alt" id="map-section" hidden><div class="wrap" id="map"></div></section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Clinova">
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9B2D3B"/>
+      <stop offset="1" stop-color="#4E121B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#cg)"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C9A961" stroke-opacity=".6"/>
+  <path d="M43.6 21.4A15.4 15.4 0 1 0 43.6 42.6" fill="none" stroke="#E5C887" stroke-width="6.4" stroke-linecap="round"/>
+  <path d="M27.5 32h9M32 27.5v9" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
