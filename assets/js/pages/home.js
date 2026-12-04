@@ -27,9 +27,11 @@
       ['Licence', st.license_name], ['Publication fee', 'None']
     ].filter(function (f) { return f[1]; });
     C.$('#hero-cover').innerHTML = C.journalCover({ cls: 'jcover-lg' });
-    C.$('#facts').innerHTML = '<div class="facts-head"><h2 id="facts-title">Journal at a Glance</h2><span class="badge badge-gold">' + icon('unlock') + 'Open Access</span></div>' +
+    var factsHtml = '<div class="facts-head"><h2 id="facts-title">Journal at a Glance</h2><span class="badge badge-gold">' + icon('unlock') + 'Open Access</span></div>' +
       '<dl>' + facts.map(function (f) { return '<div class="fact"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="facts-foot">' + icon('award') + '<span>No submission fees and no article processing charges — publication is free for every author.</span></div>';
+    C.$('#facts').innerHTML = factsHtml;
+    C.$('#hero-facts').innerHTML = factsHtml.replace('id="facts-title"', '');
   }
 
   function renderStats(site) {

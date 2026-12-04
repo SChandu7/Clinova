@@ -16,7 +16,7 @@
     var items = (ix.items || []).filter(function (x) { return x.name; });
     var out = [
       sec('about', 'About the Journal', (ab.about_html || '') + (ab.quote ? '<blockquote class="quote">' + esc(ab.quote) + (ab.quote_author ? '<cite>— ' + esc(ab.quote_author) + '</cite>' : '') + '</blockquote>' : '')),
-      sec('journal-information', 'Journal Information', '<table><tbody>' + info.map(function (x) { return '<tr><th scope="row" style="width:38%">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>'),
+      sec('journal-information', 'Journal Information', '<dl class="info-grid">' + info.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>'),
       sec('aims', 'Aims & Scope', (ab.aims_html || '') + ((h.scope_items || []).length ? '<div class="scope-grid" style="margin-top:18px">' + h.scope_items.map(function (s) { return '<div class="scope-item">' + esc(s) + '</div>'; }).join('') + '</div>' : '')),
       sec('review', 'Peer Review Process', ab.review_html || '')
     ];
