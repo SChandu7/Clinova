@@ -463,6 +463,22 @@
       var fav = document.querySelector('link[rel="icon"][type="image/svg+xml"]') || document.querySelector('link[rel="icon"]');
       if (fav) fav.href = safeUrl(st.favicon_url, fav.href);
     }
+    pageHeroCover();
+  }
+
+  /* Inner pages: the journal cover sits at the right of the page banner. */
+  function pageHeroCover() {
+    var hero = $('.page-hero');
+    if (!hero || document.body.getAttribute('data-cover') === 'off') return;
+    var layer = $('.ph-cover-layer', hero);
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'wrap ph-cover-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      hero.appendChild(layer);
+      hero.classList.add('with-cover');
+    }
+    layer.innerHTML = '<a class="ph-cover" href="/about.html" tabindex="-1">' + journalCover({ cls: 'jcover-sm' }) + '</a>';
   }
 
   function bindNav(root) {
@@ -718,6 +734,29 @@
       (a.has_pdf ? '<a class="btn btn-sm btn-primary" href="' + esc(downloadUrl(a.slug)) + '" target="_blank" rel="noopener">' + icon('download') + 'PDF</a>' : '') +
       '</div></article>';
   }
+  /* Journal cover: the admin's uploaded cover image, or one drawn from the journal settings. */
+  function journalCover(opts) {
+    opts = opts || {};
+    var st = S('settings'), cls = 'jcover' + (opts.cls ? ' ' + opts.cls : '');
+    var name = st.journal_name || 'Clinova', full = st.tagline || 'Journal of Clinical & Health Sciences';
+    var eic = (site && site.editor_in_chief && site.editor_in_chief.name) || st.editor_in_chief || '';
+    var issue = site && site.current_issue;
+    var label = 'Cover of ' + name + ', ' + full;
+    var custom = safeUrl(st.cover_url, '');
+    if (custom) return '<figure class="' + cls + ' jcover-img"><img src="' + esc(custom) + '" alt="' + esc(label) + '" loading="lazy"></figure>';
+    var ecg = '<svg class="jc-ecg" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H150 l8 -10 l7 10 h10 l7 -30 l9 52 l8 -34 l6 12 h12 l6 -6 l6 6 H400" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    return '<figure class="' + cls + '" role="img" aria-label="' + esc(label) + '"><div class="jc-page">' +
+      '<div class="jc-top"><span>www.clinova.org.in</span><span>' + (st.issn_online ? 'Online ISSN: ' + esc(st.issn_online) : 'Open Access') +
+        (st.issn_print ? '<br>Print ISSN: ' + esc(st.issn_print) : '') + '</span></div>' +
+      '<div class="jc-title"><strong>' + esc(name) + '</strong><span>' + esc(full) + '</span>' +
+        (st.publisher ? '<small>Official publication of ' + esc(st.publisher) + '</small>' : '') + '</div>' +
+      '<div class="jc-art">' + ecg + '<span class="jc-logo"><img src="' + esc(logoUrl()) + '" alt=""></span></div>' +
+      (issue ? '<div class="jc-issue">' + esc(issue.short_label || issue.label) + '</div>' : '') +
+      '<div class="jc-foot"><div class="jc-tags"><span>Open Access</span><span>Peer Reviewed</span><span>Free to Publish</span></div>' +
+        (eic ? '<div class="jc-eic"><small>Editor-in-Chief</small><b>' + esc(eic) + '</b></div>' : '') + '</div>' +
+      '</div></figure>';
+  }
+
   function issueCover(issue, journal, small) {
     if (!issue) return '';
     return '<div class="issue-cover' + (small ? ' sm' : '') + '">' + (issue.cover_url ? '<img src="' + esc(issue.cover_url) + '" alt="Cover of ' + esc(issue.label) + '" loading="lazy">' :
@@ -796,7 +835,7 @@
     formValues: formValues, showErrors: showErrors, clearErrors: clearErrors, busy: busy, protectForm: protectForm,
     onSite: onSite, section: S, get site() { return site; }, renderShell: function () { if (site) renderShell(site); },
     track: track, pageview: pageview, downloadUrl: downloadUrl, rid: rid,
-    articleUrl: articleUrl, articleItem: articleItem, issueCover: issueCover, skeletonList: skeletonList,
+    articleUrl: articleUrl, articleItem: articleItem, issueCover: issueCover, journalCover: journalCover, skeletonList: skeletonList,
     emptyState: emptyState, errorState: errorState, setMeta: setMeta, typeName: typeName,
     scrollSpy: scrollSpy, slugify: slugify, jumpToHash: jumpToHash
   };
