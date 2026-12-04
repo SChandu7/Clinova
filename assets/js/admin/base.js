@@ -118,7 +118,7 @@
     // A button, not href="#view": the hash is the router's address.
     root.innerHTML = '<button type="button" class="skip-link" data-skip>Skip to content</button><div class="adm">' +
       '<aside class="adm-side" id="adm-side" aria-label="Admin menu">' +
-      '<a class="adm-brand" href="#/"><img src="/assets/img/logo.svg" alt="" width="40" height="40"><div><strong>Clinova</strong><span>Editorial Office</span></div></a>' +
+      '<a class="adm-brand" href="#/"><img src="/assets/img/logo.png" alt="" width="40" height="40"><div><strong>Clinova</strong><span>Editorial Office</span></div></a>' +
       '<nav class="adm-nav">' + NAV.map(function (g) {
         return '<h6>' + esc(g[0]) + '</h6>' + g[1].map(function (n) {
           var ext = n[1].charAt(0) === '/';
@@ -179,7 +179,7 @@
     framed = false; me = null; leaveGuard = null;
     clearTimeout(countTimer);
     root.innerHTML = '<div class="adm-login"><div class="adm-login-card">' +
-      '<div class="brand-row"><img src="/assets/img/logo.svg" alt="" width="46" height="46"><div><strong>Clinova</strong><span>Editorial Office</span></div></div>' +
+      '<div class="brand-row"><img src="/assets/img/logo.png" alt="" width="46" height="46"><div><strong>Clinova</strong><span>Editorial Office</span></div></div>' +
       '<h1>Administrator sign in</h1><p class="sub">Manuscripts, publishing and website content.</p>' +
       '<form id="adm-login" novalidate>' + (note ? '<div class="alert alert-info" style="margin-bottom:16px">' + icon('info') + '<div>' + esc(note) + '</div></div>' : '') +
       '<div data-form-alert hidden></div>' +

@@ -61,7 +61,7 @@
     stopLive(); hideTip();
     document.title = 'Visitor analytics | Clinova';
     root.innerHTML = '<div class="trk-gate"><form class="trk-gate-card" data-gate novalidate>' +
-      '<div class="brand"><img src="/assets/img/logo.svg" alt=""><div><strong>Clinova</strong><span>Visitor analytics</span></div></div>' +
+      '<div class="brand"><img src="/assets/img/logo.png" alt=""><div><strong>Clinova</strong><span>Visitor analytics</span></div></div>' +
       '<h1>Enter the passcode</h1><p>See how readers find and use the journal website. This page is private to the editorial office.</p>' +
       '<div class="field"><label for="trk-pc" class="sr-only">Passcode</label><input id="trk-pc" name="passcode" type="password" autocomplete="off" maxlength="64" required placeholder="Passcode"></div>' +
       '<div class="err" role="alert" data-err>' + esc(msg || '') + '</div>' +
@@ -117,7 +117,7 @@
     try { counted = localStorage.getItem('clinova.notrack') === '1'; } catch (e) { counted = false; }
     root.innerHTML =
       '<header class="trk-head"><div class="trk-head-in">' +
-      '<a class="trk-brand" href="/" title="Open the journal website"><img src="/assets/img/logo.svg" alt=""><div><strong>Clinova</strong><span>Visitor analytics</span></div></a>' +
+      '<a class="trk-brand" href="/" title="Open the journal website"><img src="/assets/img/logo.png" alt=""><div><strong>Clinova</strong><span>Visitor analytics</span></div></a>' +
       '<span class="trk-live-pill" data-pill title="Visitors active in the last 5 minutes"><i></i><span>Live</span></span>' +
       '<span class="sp"></span>' +
       '<label class="trk-switch hide-md" title="Your own visits from this browser are left out of the numbers"><input type="checkbox" data-notrack' + (counted ? ' checked' : '') + '> Don’t count my visits</label>' +

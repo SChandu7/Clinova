@@ -343,7 +343,7 @@
     { label: 'Contact', href: '/contact.html', pages: ['contact'] }
   ];
 
-  function logoUrl() { return safeUrl(S('settings').logo_url, '') || '/assets/img/logo.svg'; }
+  function logoUrl() { return safeUrl(S('settings').logo_url, '') || '/assets/img/logo.png'; }
   function signedIn() { return !!auth.get('author'); }
 
   function brandHtml(cls) {

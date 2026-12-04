@@ -33,9 +33,9 @@
   --warning: #A8641F; --warning-bg: #FBF1E5;
   --info: #2B5F8A;    --info-bg: #E8F0F7;
 
-  --page-max: 1480px;
+  --page-max: 1840px;
   --read-max: 760px;
-  --gutter: clamp(16px, 3.4vw, 56px);
+  --gutter: clamp(14px, 2.2vw, 36px);
   --section-y: clamp(48px, 6vw, 96px);
 
   --radius-sm: 4px;
@@ -165,7 +165,7 @@ a.chip:hover { border-color: var(--primary); color: var(--primary); text-decorat
 .masthead { background: #fff; }
 .masthead .wrap { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); padding-block: 18px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none !important; min-width: 0; }
-.brand-mark { width: 54px; height: 54px; flex: none; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+.brand-mark { width: 62px; height: 62px; flex: none; border-radius: 10px; background: #fff; overflow: hidden; display: grid; place-items: center; }
 .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
 .brand-text { min-width: 0; }
 .brand-name { display: block; font: 700 1.7rem/1.05 var(--font-serif); color: var(--primary); letter-spacing: -.01em; }
