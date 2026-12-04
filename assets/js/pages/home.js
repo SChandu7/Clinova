@@ -31,7 +31,6 @@
       '<dl>' + facts.map(function (f) { return '<div class="fact"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="facts-foot">' + icon('award') + '<span>No submission fees and no article processing charges — publication is free for every author.</span></div>';
     C.$('#facts').innerHTML = factsHtml;
-    C.$('#hero-facts').innerHTML = factsHtml.replace('id="facts-title"', '');
   }
 
   function renderStats(site) {
