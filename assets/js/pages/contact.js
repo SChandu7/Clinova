@@ -12,6 +12,7 @@
     var cards = [];
     if (ct.editorial_email) cards.push(card('mail', 'Editorial office', '<a href="mailto:' + esc(ct.editorial_email) + '">' + esc(ct.editorial_email) + '</a>'));
     if (ct.submissions_email && ct.submissions_email !== ct.editorial_email) cards.push(card('send', 'Submissions', '<a href="mailto:' + esc(ct.submissions_email) + '">' + esc(ct.submissions_email) + '</a>'));
+    if (ct.support_email && ct.support_email !== ct.editorial_email) cards.push(card('info', 'Support', '<a href="mailto:' + esc(ct.support_email) + '">' + esc(ct.support_email) + '</a><p class="small muted" style="margin:4px 0 0">Accounts, sign-in and website help</p>'));
     if (ct.phone) cards.push(card('phone', 'Phone', '<p>' + esc(ct.phone).replace(/\s*\/\s*/g, '<br>') + '</p>'));
     if (ct.address) cards.push(card('map-pin', 'Address', '<p>' + esc(ct.address) + '</p>'));
     if (ct.office_hours) cards.push(card('clock', 'Office hours', '<p>' + esc(ct.office_hours) + '</p>'));

@@ -449,6 +449,7 @@
         '<div><h4>Contact</h4><ul class="footer-contact">' +
         (ct.editorial_email ? '<li>' + icon('mail') + '<a href="mailto:' + esc(ct.editorial_email) + '">' + esc(ct.editorial_email) + '</a></li>' : '') +
         (ct.submissions_email && ct.submissions_email !== ct.editorial_email ? '<li>' + icon('send') + '<a href="mailto:' + esc(ct.submissions_email) + '">' + esc(ct.submissions_email) + '</a></li>' : '') +
+        (ct.support_email && ct.support_email !== ct.editorial_email ? '<li>' + icon('mail') + '<a href="mailto:' + esc(ct.support_email) + '">' + esc(ct.support_email) + '</a></li>' : '') +
         (ct.phone ? '<li>' + icon('phone') + '<span>' + esc(ct.phone) + '</span></li>' : '') +
         (ct.address ? '<li>' + icon('map-pin') + '<span>' + esc(ct.address) + '</span></li>' : '') +
         (ct.office_hours ? '<li>' + icon('clock') + '<span>' + esc(ct.office_hours) + '</span></li>' : '') +
